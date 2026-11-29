@@ -1,3 +1,11 @@
+import json
+
+mine_data = {
+    "navn": "Hussi",
+    "score": "100",
+    "bestaaet": "True"
+}
+
 score = 0
 name = input("Hvad er dit navn?")
 print("velkommen til denne quiz!", name,  ". Du svarer ved at bruge tallene 1-3")
@@ -58,3 +66,11 @@ else:
     score -= 1
 
 print(name, "your score is:", score)
+
+with open('spiller.json', 'w') as f:
+    json.dump(mine_data, f, indent=4)
+
+with open('spiller.json', 'r') as f:
+    mine_data = json.load()
+
+print(mine_data)
